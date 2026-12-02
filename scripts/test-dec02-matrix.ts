@@ -21,3 +21,5 @@ assert(isKoreanConsumerReport(item('에퀴팩스 집단소송 최대 280불 보�
 
 import {sameStory} from '../src/data/newsDuplicates';
 assert(sameStory(item('에퀴팩스&lt;신용평가기관&gt; 집단소송 최대 280불 보상'),item('에퀴팩스 집단소송 최대 280불 보상')));
+assert(!eligibleDaily(item('10일 로빈 하 작가 온라인 강연')));
+assert.equal(deduplicateDailyEvents([item('블랙록, 7주만에 美 기술주 비중확대'),item('블랙록, 美주식 비중확대로 상향…7주만')]).length,1);

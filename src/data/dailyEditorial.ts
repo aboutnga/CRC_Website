@@ -41,6 +41,7 @@ export function isRecruitmentAd(item:Pick<NewsItem,'title'|'summary'>):boolean {
 }
 export function eligibleDaily(item:NewsItem):boolean {
   const security=isSecurityReport(item);
+  if(/온라인\s*강연|팝업\s*행사|드레스\s*자태|할리우드.*배우.*한국어\s*요청/.test(item.title))return false;
   // Sports/entertainment belongs in the separately curated six-story block.
   if(/타이거\s*우즈.*투어|이달의\s*소녀.*빌보드/.test(item.title))return false;
   if(/시의회.{0,25}취임.{0,25}견제|재외동포청.{0,15}사업\s*지원\s*수요조사/.test(item.title))return false;
@@ -75,6 +76,7 @@ export function eligibleDaily(item:NewsItem):boolean {
 /** Known local incidents with heavily rewritten syndicated headlines. */
 export function dailyEvent(item:NewsItem):string|null {
   const headline=item.title;
+  if(/블랙록/.test(headline)&&/7주/.test(headline)&&/비중확대/.test(headline))return 'blackrock-us-overweight-seven-weeks';
   if(/마이크론/.test(headline)&&/낸드값/.test(headline)&&/메모리.*부족/.test(headline))return 'micron-nand-memory-shortage';
   if(/美국무/.test(headline)&&/우크라전/.test(headline)&&/나토.*영토/.test(headline))return 'us-secretary-ukraine-nato-spillover';
   if(/한인/.test(headline)&&/파이프\s*폭탄/.test(headline)&&/체포/.test(headline))return 'korean-pipe-bomb-arrest';
