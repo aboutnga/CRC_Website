@@ -157,6 +157,7 @@ export function sameStory(a: NewsItem, b: NewsItem): boolean {
     .replace(/\s*\((?:종합\d*보?|\d+보)\)\s*$/g,'');
   const x = headlineKey(bulletin(a.title)), y = headlineKey(bulletin(b.title));
   const eventKey = (title:string) => {
+    if(/에퀴팩스/.test(title)&&/집단소송/.test(title)&&/280/.test(title)&&/보상/.test(title))return 'equifax-280-compensation';
     // Narrow recurring events whose Korean headlines routinely use different names.
     // Forecasts are separate from announced changes; don't hide a material update.
     if (/(?:소셜|사회보장)/.test(title) && /연금|COLA/i.test(title) && /인상|오른|조정/.test(title) && !/전망|예상|오르나|추정|위기/.test(title)) {

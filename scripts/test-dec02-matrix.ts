@@ -19,3 +19,5 @@ console.log('PASS: December 2 publicity exclusions, earliest event winners, dist
 
 assert(isKoreanConsumerReport(item('에퀴팩스 집단소송 최대 280불 보상')));
 
+import {sameStory} from '../src/data/newsDuplicates';
+assert(sameStory(item('에퀴팩스&lt;신용평가기관&gt; 집단소송 최대 280불 보상'),item('에퀴팩스 집단소송 최대 280불 보상')));
