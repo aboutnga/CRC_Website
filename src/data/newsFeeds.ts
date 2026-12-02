@@ -132,7 +132,7 @@ const KO_ENTERTAINMENT_TERMS = /Oh!|오!쎈|연예|소속사|드라마|예능|�
 // These still require a US/community cue. Do not
 // match a bare "유출" or "탈취": those also describe product leaks and trade disputes.
 const KO_CYBER_TERMS = /해킹|해커|랜섬웨어|악성코드|피싱|(?:개인|신상|고객|회원|계정|금융|카드|결제)\s*(?:정보|데이터)(?:가|를|의)?\s*(?:유출|탈취|도용)|(?:계정|비밀번호|패스워드)\s*(?:정보\s*)?(?:유출|탈취|도용)/i;
-export const KO_NEWS_TERMS = new RegExp(`${KO_FRAUD_TERMS.source}|${KO_CYBER_TERMS.source}|환불|리콜|소비자\\s*피해|제조물\\s*책임|(?:은행|Bank).*벌금`, 'iu');
+export const KO_NEWS_TERMS = new RegExp(`${KO_FRAUD_TERMS.source}|${KO_CYBER_TERMS.source}|집단소송.{0,30}(?:보상|합의금)|환불|리콜|소비자\\s*피해|제조물\\s*책임|(?:은행|Bank).*벌금`, 'iu');
 
 function koreanConsumerFeed(domain:string):string {
  return googleNews('site:'+domain+' (환불 OR 리콜 OR 소비자 피해 OR 제조물 책임) when:7d','ko','US');
@@ -270,7 +270,7 @@ export const newsSources: NewsSource[] = [
     urls: [],
     homepage: 'https://koreatownpress.org/',
     publisherDomain: 'koreatownpress.org',
-    keywords: new RegExp(`${KO_NEWS_TERMS.source}|환불|리콜|소비자|(?:은행|Bank).*벌금`, 'iu'),
+    keywords: new RegExp(`${KO_NEWS_TERMS.source}|집단소송.{0,30}(?:보상|합의금)|환불|리콜|소비자|(?:은행|Bank).*벌금`, 'iu'),
     excludeKeywords: /취임식|이취임|창립|기금모금|후원행사|지지선언|정당|선거운동|현역의원/,
     lang: 'ko',
   },
@@ -540,3 +540,4 @@ async function gatherNews(perSource: number): Promise<NewsFeedResult> {
   const liveSources = newsSources.filter((source) => retainedSources.has(source.id));
   return { items: items.sort(byDateDesc).filter((item, index, rows) => rows.slice(0, index).filter(row => row.sourceId === item.sourceId).length < perSource), liveSources };
 }
+

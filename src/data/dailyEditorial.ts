@@ -41,6 +41,8 @@ export function isRecruitmentAd(item:Pick<NewsItem,'title'|'summary'>):boolean {
 }
 export function eligibleDaily(item:NewsItem):boolean {
   const security=isSecurityReport(item);
+  // Sports/entertainment belongs in the separately curated six-story block.
+  if(/타이거\s*우즈.*투어|이달의\s*소녀.*빌보드/.test(item.title))return false;
   if(/시의회.{0,25}취임.{0,25}견제|재외동포청.{0,15}사업\s*지원\s*수요조사/.test(item.title))return false;
   if(/랜스\s*브로드웨이/.test(item.title))return false;
   if(/다울정.*행사.*관광명소/.test(item.title))return false;
@@ -73,6 +75,10 @@ export function eligibleDaily(item:NewsItem):boolean {
 /** Known local incidents with heavily rewritten syndicated headlines. */
 export function dailyEvent(item:NewsItem):string|null {
   const headline=item.title;
+  if(/마이크론/.test(headline)&&/낸드값/.test(headline)&&/메모리.*부족/.test(headline))return 'micron-nand-memory-shortage';
+  if(/美국무/.test(headline)&&/우크라전/.test(headline)&&/나토.*영토/.test(headline))return 'us-secretary-ukraine-nato-spillover';
+  if(/한인/.test(headline)&&/파이프\s*폭탄/.test(headline)&&/체포/.test(headline))return 'korean-pipe-bomb-arrest';
+  if(/젠슨\s*황/.test(headline)&&/청문회/.test(headline)&&/중국.*유출|초당적.*비난/.test(headline))return 'huang-chip-leak-hearing';
   if(/LA/.test(headline)&&/신규\s*주택/.test(headline)&&/ADU|별채/.test(headline)&&/41\.2|10[건채]\s*중\s*4/.test(headline))return 'la-adu-permits-41.2';
   const pceMonth=headline.match(/(\d{1,2})월/)?.[1];
   if(pceMonth && /PCE|개인소비지출/i.test(headline) && /물가/.test(headline) && /美|미국|미\s/.test(headline))return 'us-pce-'+pceMonth;

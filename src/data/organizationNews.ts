@@ -3,6 +3,11 @@ export function isOrganizationNews(item:{title:string;summary?:string}):boolean 
   const title=item.title.normalize('NFKC');
   // Reporting on misconduct is not organization publicity.
   if(/횡령|기소|사기\s*(?:피해|혐의|사건|행각)|후원금.{0,12}가로채/.test(title))return false;
+  if(/샬롬센터/.test(title)&&/사무실\s*이전|이전\s*개소/.test(title))return true;
+  if(/동문/.test(title)&&/모이세요|송년|음악회/.test(title))return true;
+  if(/(?:^|한인\s*)상의\s*이사/.test(title)&&/\d+명|확장/.test(title))return true;
+  if(/부의금/.test(title)&&/기부|기탁/.test(title))return true;
+  if(/문예지|미주문학/.test(title)&&/발간|출판기념/.test(title))return true;
   if(/미주총연|미주한인회총연합회/.test(title) && /캠페인|등록|행사|총회/.test(title))return true;
   if(/협회|소사이어티|시니어센터|한인\s*상의/.test(title) && /전시회|세미나|특강|캠페인|명예의\s*거리|관광명소/.test(title))return true;
   if(/포니정\s*영리더상|주년.{0,12}그룹전/.test(title))return true;

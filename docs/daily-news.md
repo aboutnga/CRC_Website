@@ -57,3 +57,6 @@ Education, admissions, academy, scholarship and student-program articles in ÏÉùÌ
 
 ## November 25 audit
 Treat breaking/comprehensive bulletin labels as the same story, and group the same tariff, monthly PCE, king-tide and market-cap events before the 45-headline limit. Keep the earliest eligible report and newest-first display order. Exclude organization outreach recaps, church/youth events, alumni gatherings and foundation award publicity. Preserve genuine scam reporting, ordinary benefits information and the approved national-security exception.
+
+## December 2 audit
+Exclude alumni invitations, organization office moves/board expansion, donation publicity and literary-journal announcements. Deduplicate the same Micron shortage report, NATO spillover warning, pipe-bomb arrest, chip-leak hearing, and Kim Doyoung award. Preserve distinct traffic closure/reopening developments. Consumer class-action compensation belongs in Daily and the consumer-news collection. Keep the original publication dates.
