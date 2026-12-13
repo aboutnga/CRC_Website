@@ -5,7 +5,7 @@ interface Props { locale: Locale }
 const {locale} = Astro.props;
 const ko = locale === 'ko';
 ---
-<Base locale={locale} path="/portfolio" title={ko ? 'AI와 디지털 활용 역량 포트폴리오' : 'AI & Digital Empowerment Portfolio'} description={ko ? '한인시민센터의 웹사이트 제작 사례와 소상공인 AI 교육 계획을 소개합니다.' : 'Explore six AI-assisted website projects, Helen Kim’s teaching approach and proposed small business workshops.'}>
+<Base noindex locale={locale} path="/portfolio" title={ko ? 'AI와 디지털 활용 역량 포트폴리오' : 'AI & Digital Empowerment Portfolio'} description={ko ? '한인시민센터의 웹사이트 제작 사례와 소상공인 AI 교육 계획을 소개합니다.' : 'Explore six AI-assisted website projects, Helen Kim’s teaching approach and proposed small business workshops.'}>
 <div id="portfolio">
 <section class="pf-hero"><div class="pf-wrap"><div><div class="pf-eyebrow">{ko ? "한인시민센터 · 포트폴리오" : "Consumer Resource Center · Portfolio"}</div>
 <h1>{ko ? "AI와 디지털" : "AI & Digital"}<br><span>{ko ? "활용 역량" : "Empowerment"}</span></h1>

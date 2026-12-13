@@ -24,7 +24,6 @@ const fraud = service.slug==='fraud';
       <div>
         <h2>{ko?'이렇게 도와드립니다':'How we can help'}</h2>
         <ul>{service.items.map(item=><li><Icon name="check" size={22}/><span>{item[locale]}</span></li>)}</ul>
-        {service.slug==='digital' && <a href={link('/portfolio')+'#workshops'}>{ko?'AI 워크숍 계획 보기':'Explore proposed AI workshops'} →</a>}
       </div>
       <aside>
         <h2>{ko?'예약 전에':'Before your visit'}</h2>
