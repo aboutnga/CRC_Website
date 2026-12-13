@@ -1,0 +1,144 @@
+---
+import { t, localePath, type Locale } from '../i18n';
+import { agencies } from '../data/agencies';
+import { scamGuides } from '../data/scams';
+import Icon from './Icon.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+const ko = locale==='ko';
+const link = (path:string)=>localePath(locale,path);
+const byId = new Map(agencies.map(a=>[a.id,a]));
+---
+<div class="container resources">
+  <div class="notice red"><Icon name="alert"/><p>{dict.hero.urgent}</p></div>
+  <nav aria-label={ko?'사기 예방 및 신고':'Fraud resources'}>
+    <a class="btn dark" href={link('/get-help')}>{ko?'내게 맞는 신고처 찾기':'Find where to report'} <Icon name="arrow-right"/></a>
+    <a class="btn outline" href="#types">{ko?'사기 예방 교육':'Prevention guides'}</a>
+    <a class="btn outline" href="#agencies">{ko?'전체 신고 기관':'All reporting agencies'}</a>
+    <a href={link('/news')}>{dict.nav.news} →</a>
+  </nav>
+  <section id="types">
+    <h2>{ko?'사기 예방 교육':'Fraud prevention education'}</h2>
+    <p>{dict.home.what2Body}</p>
+    <div class="guides">
+      {scamGuides.map(guide=><article>
+        <h3><a href={link('/learn/'+guide.slug)}>{guide.title[locale]} →</a></h3>
+        <p>{guide.tagline[locale]}</p>
+        <div class="report"><strong>{ko?'신고처':'Where to report'}</strong>
+          {guide.reportTo.map(id=><a href={'#agency-'+id}>{byId.get(id)!.name[locale]}</a>)}
+        </div>
+      </article>)}
+    </div>
+    <a class="btn outline" href={link('/learn')}>{dict.home.learnMore} <Icon name="arrow-right"/></a>
+  </section>
+  <section id="agencies">
+    <h2>{ko?'신고 기관과 접수 안내':'Reporting agencies & tools'}</h2>
+    <p>{dict.home.dirBody}</p>
+    <a href={link('/directory')}>{ko?'기관 검색 및 유형별 필터':'Search and filter the directory'} →</a>
+    <div class="directory">
+      {agencies.map(a=><article id={'agency-'+a.id}>
+        <div>
+          <h3>{a.name[locale]}</h3>
+          {a.fullName?.[locale] && <p class="full">{a.fullName[locale]}</p>}
+          <p>{a.bestFor[locale]}</p>
+          <details><summary>{dict.wizard.whatToExpect}</summary><p>{a.intake[locale]}</p></details>
+        </div>
+        <a class="btn outline" href={a.url} aria-label={a.name[locale]+' · '+dict.wizard.visit}>{dict.wizard.visit}<Icon name="external" size={18}/></a>
+      </article>)}
+    </div>
+    <a href="#types">↑ {ko?'사기 유형으로 돌아가기':'Back to scam types'}</a>
+  </section>
+</div>
+<!-- 3. Three rules -->
+  <section class="section warm">
+    <div class="container">
+      <div class="section-head">
+        <h2>{dict.home.rulesTitle}</h2>
+        <p class="sub">{dict.home.rulesSub}</p>
+      </div>
+      <ol class="rules">
+        <li>
+          <strong>{dict.home.rule1Title}</strong>
+          <p>{dict.home.rule1Body}</p>
+        </li>
+        <li>
+          <strong>{dict.home.rule2Title}</strong>
+          <p>{dict.home.rule2Body}</p>
+        </li>
+        <li>
+          <strong>{dict.home.rule3Title}</strong>
+          <p>{dict.home.rule3Body}</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. How it works (vertical rail) + stats -->
+  <section class="section">
+    <div class="container">
+      <div class="grid cols-2" style="gap:3rem;align-items:start;">
+        <div>
+          <div class="section-head">
+            <h2>{dict.home.howTitle}</h2>
+          </div>
+          <ol class="steps">
+            <li>
+              <strong>{dict.home.how1Title}</strong>
+              <p>{dict.home.how1Body}</p>
+            </li>
+            <li>
+              <strong>{dict.home.how2Title}</strong>
+              <p>{dict.home.how2Body}</p>
+            </li>
+            <li>
+              <strong>{dict.home.how3Title}</strong>
+              <p>{dict.home.how3Body}</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <div class="section-head">
+            <h2>{dict.home.statsTitle}</h2>
+          </div>
+          <dl class="fact-list">
+            <div><dt>{dict.home.stat1Num}</dt><dd>{dict.home.stat1Lbl}</dd></div>
+            <div><dt>{dict.home.stat2Num}</dt><dd>{dict.home.stat2Lbl}</dd></div>
+            <div><dt>{dict.home.stat3Num}</dt><dd>{dict.home.stat3Lbl}</dd></div>
+          </dl>
+          <p class="stats-src">{dict.home.statsSrc}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<div class="container support">
+  <h2>{dict.home.what3Title}</h2>
+  <p>{dict.home.what3Body}</p>
+  <a href={link('/contact')}>{dict.nav.contact} →</a>
+</div>
+<style>
+  .resources{padding-block:1.4rem 2.6rem}
+  nav,.report{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+  nav{margin-block:1.25rem 2rem}
+  a,summary{font-weight:700}
+  h2{font-size:var(--fs-xl);margin-bottom:.6rem;color:#123c32}
+  h3{font-size:var(--fs-md)}
+  .guides{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+  .guides article{display:flex;flex-direction:column;gap:.6rem;padding:1.2rem;border-radius:var(--radius);border:1px solid var(--line);background:white}
+  .report{border-top:1px solid var(--line);margin-top:auto;padding-top:.55rem;gap:.35rem .85rem}
+  .report a,summary{display:inline-flex;align-items:center;min-height:44px}
+  summary{display:list-item;cursor:pointer;line-height:1.5;padding-block:.5rem;color:var(--link)}
+  #agencies{margin-top:2.4rem}
+  .directory{margin:1rem 0}
+  .directory article{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;border-top:1px solid var(--line);padding:1rem 0}
+  .directory h3{margin-bottom:.35rem}
+  .full{color:var(--ink-mute);margin-bottom:.4rem}
+  .directory article:target{background:var(--lime-soft);padding-inline:1rem}
+  [id]{scroll-margin-top:11rem}
+  @media(max-width:760px){
+    .guides,.directory article{grid-template-columns:1fr}
+    .directory article{gap:.4rem}
+    nav .btn{width:100%}
+    [id]{scroll-margin-top:6rem}
+  }
+</style>

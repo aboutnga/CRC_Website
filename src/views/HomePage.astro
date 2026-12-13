@@ -9,14 +9,7 @@ const dict = t(locale);
 const ko = locale === 'ko';
 const link = (path:string) => localePath(locale, path);
 const intro = ko ? '한인시민센터는 사기 피해 신고부터 스마트폰 사용, 복지 신청까지 한국어와 영어로 안내합니다.' : 'Get help reporting scams, using technology and finding benefits in Korean or English.';
-const services = [
- ['shield','사기 예방과 피해 신고','Fraud prevention & reporting','의심스러운 전화나 문자를 받으셨나요? 피해 유형에 맞는 신고처를 찾아보세요.','Find out where to report a suspicious call, message or payment.','/get-help','신고처 찾기','Find where to report'],
- ['monitor','디지털 활용 교육','Digital skills','스마트폰과 컴퓨터로 이메일을 보내고 AI를 안전하게 사용하는 법을 배워 보세요.','Learn how to use email, your smartphone and AI tools safely.','/portfolio','교육 내용 보기','Explore workshops'],
- ['globe','영어·한국어 번역','Document translation','영어로 받은 편지나 생활 안내문을 한국어로 이해할 수 있도록 도와드립니다.','Get help reading everyday letters and notices in Korean or English.','/contact','번역 문의','Ask about translation'],
- ['briefcase','사업체·비영리단체 설립 안내','Business & nonprofit basics','사업체나 비영리단체 등록 절차와 고용주 식별번호(EIN) 신청 방법을 안내합니다.','Learn where to register an organization and how to request an EIN.','/contact','설립 절차 문의','Ask how to get started'],
- ['users','복지 혜택 안내','Benefits & local resources','식비, 주거비, 공공요금 지원 정보를 찾고 담당 기관에 연락하는 방법을 알아보세요.','Find food, housing and utility assistance and learn who to contact.','/contact','복지 정보 문의','Ask about benefits'],
- ['heart','IHSS 재가 돌봄 안내','In-home support (IHSS)','가정에서 돌봄을 받기 위한 신청 절차와 준비 서류, 가정 방문 평가 과정을 안내합니다.','Understand application steps, paperwork and what to expect at a home visit.','/contact','IHSS 문의','Ask about IHSS']
-] as const;
+import { services } from '../data/services';
 ---
 <Base locale={locale} title={dict.siteName} description={intro} path="/">
   <section class="welcome">
@@ -37,12 +30,12 @@ const services = [
   <section id="services" class="container">
     <h2>{ko?'무엇을 도와드릴까요?':'How can we help?'}</h2>
     <div class="offers">
-      {services.map(([icon,titleKo,titleEn,bodyKo,bodyEn,url,ctaKo,ctaEn])=>(
+      {services.map(({icon,title,intro,slug})=>(
         <article>
           <div class="symbol"><Icon name={icon} size={28}/></div>
-          <h3>{ko?titleKo:titleEn}</h3>
-          <p>{ko?bodyKo:bodyEn}</p>
-          <a href={link(url)}>{ko?ctaKo:ctaEn} <Icon name="arrow-right" size={18}/></a>
+          <h3>{title[locale]}</h3>
+          <p>{intro[locale]}</p>
+          <a href={link('/services/'+slug)} aria-label={title[locale]}>{slug==='fraud' ? (ko?'예방 교육과 신고처 보기':'View guides & agencies') : (ko?'자세히 보기':'View details')} <Icon name="arrow-right" size={18}/></a>
         </article>
       ))}
     </div>

@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FraudResources from '../components/FraudResources.astro';
+import { localePath, type Locale } from '../i18n';
+import { org } from '../data/org';
+import type { Service } from '../data/services';
+interface Props { locale: Locale; service: Service }
+const {locale,service} = Astro.props;
+const ko = locale==='ko';
+const link = (path:string)=>localePath(locale,path);
+const fraud = service.slug==='fraud';
+---
+<Base locale={locale} title={service.title[locale]} description={service.intro[locale]} path={'/services/'+service.slug}>
+  <header class="intro">
+    <div class="container">
+      <a href={link('/')+'#services'}>← {ko?'전체 서비스':'All services'}</a>
+      <h1>{service.title[locale]}</h1>
+      <p>{service.intro[locale]}</p>
+    </div>
+  </header>
+  {fraud ? <FraudResources locale={locale}/> : (
+    <section class="container overview">
+      <div>
+        <h2>{ko?'이렇게 도와드립니다':'How we can help'}</h2>
+        <ul>{service.items.map(item=><li><Icon name="check" size={22}/><span>{item[locale]}</span></li>)}</ul>
+        {service.slug==='digital' && <a href={link('/portfolio')+'#workshops'}>{ko?'AI 워크숍 계획 보기':'Explore proposed AI workshops'} →</a>}
+      </div>
+      <aside>
+        <h2>{ko?'예약 전에':'Before your visit'}</h2>
+        <p>{service.prepare[locale]}</p>
+        <p>{ko?'방문은 사전 예약제로 운영합니다.':'Visits are by appointment.'}</p>
+        <a class="btn dark" href={'tel:'+org.phoneHref}><Icon name="phone"/>{org.phoneDisplay}</a>
+        <a href={link('/contact')}>{ko?'위치와 문의 방법':'Location & contact information'} →</a>
+      </aside>
+    </section>
+  )}
+</Base>
+<style>
+  .intro{background:var(--lime-soft);padding-block:2rem}
+  h1{font-size:var(--fs-2xl);margin:.7rem 0;color:#123c32}
+  .intro p{font-size:var(--fs-md)}
+  .overview{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:start;padding-top:2.3rem}
+  h2{font-size:var(--fs-xl)}
+  ul{padding:0;margin:1rem 0}
+  li{display:flex;gap:.7rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+  li :global(svg){flex:none;color:var(--link);margin-top:.3rem}
+  aside{background:var(--paper-warm);padding:1.4rem;border-radius:var(--radius);display:grid;gap:1rem;justify-items:start}
+  a{font-weight:700}
+  @media(max-width:760px){.overview{grid-template-columns:1fr;gap:1rem}}
+</style>
