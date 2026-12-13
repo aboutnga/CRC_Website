@@ -14,8 +14,7 @@ const dict = t(locale);
 // full descriptive labels remain on page titles and in the footer.
 const links = [
   { href: '/', label: dict.nav.home, exact: true },
-  { href: '/directory', label: dict.nav.directoryShort },
-  { href: '/learn', label: dict.nav.learnShort },
+  { href: '/#services', label: locale === 'ko' ? '서비스' : 'Services' },
   { href: '/news', label: dict.nav.newsShort },
   { href: '/daily', label: dict.nav.daily },
   { href: '/about', label: dict.nav.aboutShort },
@@ -73,7 +72,7 @@ function isCurrent(href: string, exact = false): boolean {
       </a>
       {links.map((l) => (
         <a
-          href={localePath(locale, l.href)}
+          href={l.href === '/#services' ? localePath(locale, '/') + '#services' : localePath(locale, l.href)}
           aria-current={isCurrent(l.href, l.exact) ? 'page' : undefined}
         >
           <span class="nav-short">{l.label}</span>{l.href === '/news' && <span class="nav-full">{locale === 'ko' ? '사기·소비자 피해 뉴스' : 'Fraud & Consumer News'}</span>}
@@ -84,7 +83,7 @@ function isCurrent(href: string, exact = false): boolean {
         href={localePath(locale, '/get-help')}
         aria-current={isCurrent('/get-help') ? 'page' : undefined}
       >
-        {dict.nav.getHelp}
+        {locale === 'ko' ? '사기 피해 도움' : 'Fraud help'}
       </a>
     </nav>
   </div>
@@ -103,5 +102,10 @@ function isCurrent(href: string, exact = false): boolean {
     toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
     if (iconMenu instanceof HTMLElement) iconMenu.hidden = open;
     if (iconClose instanceof HTMLElement) iconClose.hidden = !open;
+  });
+  nav?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a') && nav.classList.contains('open')) {
+      if (toggle instanceof HTMLElement) toggle.click();
+    }
   });
 </script>

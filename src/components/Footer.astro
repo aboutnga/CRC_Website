@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
       <div>
         <img src="/favicon.svg" alt="" width="52" height="52" style="border-radius:10px; margin-bottom:0.9rem;" />
         <h4>{dict.siteName} · <span lang={locale === 'en' ? 'ko' : 'en'}>{dict.siteNameKo}</span></h4>
-        <p>{dict.footer.blurb}</p>
+        <p>{locale === 'ko' ? '한인시민센터는 Next Generation Advocates(NGA)의 지역사회 지원 프로젝트입니다.' : 'A community project of Next Generation Advocates (NGA).'}</p>
         <p
           class="visit-counter mt-1"
           data-visit-counter
