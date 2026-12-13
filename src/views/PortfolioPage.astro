@@ -1,0 +1,263 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Locale } from '../i18n';
+interface Props { locale: Locale }
+const {locale} = Astro.props;
+const ko = locale === 'ko';
+---
+<Base locale={locale} path="/portfolio" title={ko ? 'AI와 디지털 활용 역량 포트폴리오' : 'AI & Digital Empowerment Portfolio'} description={ko ? '한인시민센터의 웹사이트 제작 사례와 소상공인 AI 교육 계획을 소개합니다.' : 'Explore six AI-assisted website projects, Helen Kim’s teaching approach and proposed small business workshops.'}>
+<div id="portfolio">
+<section class="pf-hero"><div class="pf-wrap"><div><div class="pf-eyebrow">{ko ? "한인시민센터 · 포트폴리오" : "Consumer Resource Center · Portfolio"}</div>
+<h1>{ko ? "AI와 디지털" : "AI & Digital"}<br><span>{ko ? "활용 역량" : "Empowerment"}</span></h1>
+<p>{ko ? "웹사이트를 직접 만들고 고객의 언어로 소통하며 최신 정보를 관리하는 방법을 배워 보세요. 한인시민센터는 초보자도 실생활과 업무에 AI를 활용할 수 있도록 돕습니다." : "Learn to build a website, reach customers in their own language, and keep your information current. CRC helps beginners use AI for everyday work, one project at a time."}</p><div class="pf-btns"><a class="pf-btn" href="#projects">{ko ? "프로젝트 보기 ↓" : "Explore projects ↓"}</a><a class="pf-textlink" href="#workshops">{ko ? "워크숍 계획" : "Proposed workshops"}</a></div></div><div class="pf-art"><div class="pf-window pf-back"><img src="/portfolio/nga.webp" alt="NGA homepage"></div><div class="pf-window pf-front"><img src="/portfolio/crc.webp" alt="CRC homepage"></div><span class="pf-spark" aria-hidden="true">✳</span></div></div>
+</section>
+
+<section class="pf-stats"><div class="pf-wrap"><div><b>{ko ? "웹사이트 6개" : "6 websites"}</b><small>{ko ? "AI를 활용한 프로젝트" : "AI-assisted projects"}</small></div><div><b>{ko ? "3개 언어" : "3 languages"}</b><small>{ko ? "지원 예정 · 영어, 한국어, 스페인어" : "Planned · English, Korean & Spanish"}</small></div><div><b>{ko ? "실습 중심" : "Hands-on"}</b><small>{ko ? "제작부터 공개, 관리까지" : "Build, publish & maintain"}</small></div></div>
+</section>
+
+<section class="pf-block pf-wrap" id="projects"><div class="pf-eyebrow">{ko ? "주요 프로젝트" : "Selected work"}</div>
+<h2>{ko ? "여섯 웹사이트로 만나는 지역사회" : "Six websites, six community needs"}</h2>
+<p class="pf-intro">{ko ? "헬렌 김은 첫 두 프로젝트를 이끌었고, 나머지 네 프로젝트는 Next Generation Advocates(NGA)에서 학생들이 주도하도록 지도했습니다. 학생들의 작품은 NGA에서의 교육 사례로 소개합니다." : "Helen Kim led the first two projects and mentored the other four through Next Generation Advocates (NGA). The four student-led projects are shown here as examples of her teaching work at NGA."}</p><div class="pf-grid">
+<article class="pf-card"><a class="pf-shot" target="_blank" rel="noopener noreferrer" href="https://crcnow.org/"><img style="object-position:50% 0%" src="/portfolio/crc.webp" alt="Consumer Resource Center website"></a><div class="pf-copy"><div class="pf-tag">{ko ? "설립자 주도" : "Founder-led"}</div>
+<h3>Consumer Resource Center</h3>
+<p>{ko ? "사기 수법을 알아보고 신고 기관을 찾거나 한국어와 영어로 도움을 요청할 수 있습니다." : "Visitors can recognize a scam, find the right reporting agency, and ask for help in English or Korean."}</p><div class="pf-more">
+<details>
+<summary>{ko ? "역할과 기술" : "Role & skills"}</summary>
+<p><b>{ko ? "헬렌 김" : "Helen Kim"}</b>{ko ? "· 프로젝트 총괄" : " · Project lead"}</p>
+<p>{ko ? "이중 언어 메뉴 구성, 쉬운 글쓰기, 뉴스 자동 업데이트" : "Bilingual navigation, accessible writing and automated news updates."}</p>
+<p>ChatGPT, Astro, GitHub, Cloudflare</p></details><a class="pf-textlink" target="_blank" rel="noopener noreferrer" href="https://crcnow.org/">{ko ? "웹사이트 방문 ↗" : "Visit website ↗"}</a></div></div>
+</article>
+<article class="pf-card"><a class="pf-shot" target="_blank" rel="noopener noreferrer" href="https://nextnga.org/"><img style="object-position:50% 0%" src="/portfolio/nga.webp" alt="Next Generation Advocates website"></a><div class="pf-copy"><div class="pf-tag">{ko ? "설립자 주도" : "Founder-led"}</div>
+<h3>Next Generation Advocates</h3>
+<p>{ko ? "학생과 가족이 멘토링, 연구 기회, 지역사회 프로젝트를 한곳에서 살펴볼 수 있습니다." : "Students and families can explore mentoring, research opportunities and community projects in one place."}</p><div class="pf-more">
+<details>
+<summary>{ko ? "역할과 기술" : "Role & skills"}</summary>
+<p><b>{ko ? "헬렌 김" : "Helen Kim"}</b>{ko ? "· 프로젝트 총괄" : " · Project lead"}</p>
+<p>{ko ? "프로그램 정보 구성과 비영리단체 웹사이트 관리" : "Organizing program information and maintaining a nonprofit website."}</p>
+<p>ChatGPT, Astro, GitHub, Cloudflare</p></details><a class="pf-textlink" target="_blank" rel="noopener noreferrer" href="https://nextnga.org/">{ko ? "웹사이트 방문 ↗" : "Visit website ↗"}</a></div></div>
+</article>
+<article class="pf-card"><a class="pf-shot" target="_blank" rel="noopener noreferrer" href="https://humanityoverai.org/"><img style="object-position:50% 0%" src="/portfolio/humanity-over-ai.webp" alt="Humanity Over AI website"></a><div class="pf-copy"><div class="pf-tag">{ko ? "학생 주도 · NGA" : "Student-led · NGA"}</div>
+<h3>Humanity Over AI</h3>
+<p>{ko ? "AI가 의사결정에 미치는 영향과 사람의 판단이 중요한 순간을 또래와 함께 탐구합니다." : "Students invite peers to explore how AI affects their decisions and where human judgment matters."}</p><div class="pf-more">
+<details>
+<summary>{ko ? "역할과 기술" : "Role & skills"}</summary>
+<p><b>{ko ? "헬렌 김" : "Helen Kim"}</b>{ko ? "· 프로젝트 멘토" : " · Project mentor"}</p>
+<p>{ko ? "연구 내용을 쉽게 설명하고 토론 질문 만들기" : "Turning research into approachable explanations and discussion prompts."}</p></details><a class="pf-textlink" target="_blank" rel="noopener noreferrer" href="https://humanityoverai.org/">{ko ? "웹사이트 방문 ↗" : "Visit website ↗"}</a></div></div>
+</article>
+<article class="pf-card"><a class="pf-shot" target="_blank" rel="noopener noreferrer" href="https://homemade-delights.org/"><img style="object-position:50% 54%" src="/portfolio/homemade-delights.webp" alt="Homemade Delights website"></a><div class="pf-copy"><div class="pf-tag">{ko ? "학생 주도 · NGA" : "Student-led · NGA"}</div>
+<h3>Homemade Delights</h3>
+<p>{ko ? "학생들이 베이킹과 지역사회 활동을 통해 청소년 정신 건강에 관한 대화를 시작합니다." : "A student team uses baking and community outreach to start conversations about teen mental health."}</p><div class="pf-more">
+<details>
+<summary>{ko ? "역할과 기술" : "Role & skills"}</summary>
+<p><b>{ko ? "헬렌 김" : "Helen Kim"}</b>{ko ? "· 프로젝트 멘토" : " · Project mentor"}</p>
+<p>{ko ? "프로젝트의 취지를 소개하고 참여 방법을 쉽게 안내하기" : "Telling a project story and making ways to participate easy to find."}</p></details><a class="pf-textlink" target="_blank" rel="noopener noreferrer" href="https://homemade-delights.org/">{ko ? "웹사이트 방문 ↗" : "Visit website ↗"}</a></div></div>
+</article>
+<article class="pf-card"><a class="pf-shot" target="_blank" rel="noopener noreferrer" href="https://studentselfdefenseadvocates.org/"><img style="object-position:50% 0%" src="/portfolio/student-self-defense.webp" alt="Student Self-Defense Advocates website"></a><div class="pf-copy"><div class="pf-tag">{ko ? "학생 주도 · NGA" : "Student-led · NGA"}</div>
+<h3>Student Self-Defense Advocates</h3>
+<p>{ko ? "학생들에게 개인 안전 교육 자료와 참여 방법을 안내합니다." : "A youth advocacy site connects students with personal safety education and ways to get involved."}</p><div class="pf-more">
+<details>
+<summary>{ko ? "역할과 기술" : "Role & skills"}</summary>
+<p><b>{ko ? "헬렌 김" : "Helen Kim"}</b>{ko ? "· 프로젝트 멘토" : " · Project mentor"}</p>
+<p>{ko ? "또래의 눈높이에 맞춰 글을 쓰고 자주 묻는 질문별로 자료 정리하기" : "Writing for peers and organizing resources around common questions."}</p></details><a class="pf-textlink" target="_blank" rel="noopener noreferrer" href="https://studentselfdefenseadvocates.org/">{ko ? "웹사이트 방문 ↗" : "Visit website ↗"}</a></div></div>
+</article>
+<article class="pf-card"><a class="pf-shot" target="_blank" rel="noopener noreferrer" href="https://posturepal.pages.dev/"><img style="object-position:50% 32%" src="/portfolio/posturepal.webp" alt="PosturePal website"></a><div class="pf-copy"><div class="pf-tag">{ko ? "학생 주도 · NGA" : "Student-led · NGA"}</div>
+<h3>PosturePal</h3>
+<p>{ko ? "공부하거나 화면을 볼 때 바른 자세를 유지하는 생활 습관을 소개합니다." : "Students share practical ideas for building healthier posture habits during study and screen time."}</p><div class="pf-more">
+<details>
+<summary>{ko ? "역할과 기술" : "Role & skills"}</summary>
+<p><b>{ko ? "헬렌 김" : "Helen Kim"}</b>{ko ? "· 프로젝트 멘토" : " · Project mentor"}</p>
+<p>{ko ? "건강 정보를 쉽게 설명하고 모바일 화면에 맞춰 디자인하기" : "Explaining health topics in plain language and designing for mobile readers."}</p></details><a class="pf-textlink" target="_blank" rel="noopener noreferrer" href="https://posturepal.pages.dev/">{ko ? "웹사이트 방문 ↗" : "Visit website ↗"}</a></div></div>
+</article></div>
+</section>
+
+<section class="pf-block pf-warm"><div class="pf-wrap pf-bio"><img alt="Helen Kim" src="/portfolio/helen-kim.webp"><div><div class="pf-eyebrow">{ko ? "한인시민센터 설립자" : "Founder · Consumer Resource Center"}</div>
+<h2>{ko ? "헬렌 김" : "Helen Kim"}</h2>
+<p>{ko ? "헬렌 김은 교육, 직무 역량 개발, 청소년 리더십 분야에서 35년 이상 활동했습니다. Next Generation Advocates를 설립하고 현재 상임이사를 맡고 있습니다." : "Helen brings more than 35 years of experience in education, professional development and youth leadership to CRC. She also founded Next Generation Advocates and serves as its executive director."}</p>
+<p>{ko ? "사업 운영과 재무, 마케팅 경험을 수업에 접목합니다. 예를 들어, 가게 주인이 공휴일 영업시간을 바꾸는 방법을 묻는 것으로 시작해 직접 웹사이트를 수정하는 데까지 이어집니다." : "Her background in business operations, finance and marketing shapes how she teaches. A first lesson might start with a shop owner’s question about changing holiday hours and end with the owner making the update independently."}</p></div></div>
+</section>
+
+<section class="pf-block pf-wrap pf-split"><div><div class="pf-eyebrow">{ko ? "교육 방식" : "How we teach"}</div>
+<h2>{ko ? "첫 질문부터 웹사이트 관리까지" : "From a first prompt to a website you manage"}</h2>
+<p>{ko ? "참가자는 실제 업무를 과제로 삼아 ChatGPT로 초안을 작성하고 문제를 해결합니다. 직접 내용을 검토하고 사이트를 시험하며 수정하는 방법도 익힙니다." : "Each participant works on a real task. ChatGPT helps with drafting and troubleshooting. The learner reviews the content, tests the site and practices making changes."}</p><div class="pf-tools"><b>ChatGPT</b><b>GitHub</b><b>Cloudflare</b><b>Astro</b><b>HTML & CSS</b></div></div><ol class="pf-steps">
+<li>{ko ? "사업에 필요한 과제와 대상 고객을 정합니다." : "Choose a business need and define the audience."}</li>
+<li>{ko ? "ChatGPT에 명확하게 요청하는 방법을 연습합니다." : "Practice writing clear prompts in ChatGPT."}</li>
+<li>{ko ? "페이지를 구성하고 내용을 작성합니다." : "Plan the pages and draft the content."}</li>
+<li>{ko ? "웹사이트 코드를 생성하고 필요에 맞게 수정합니다." : "Generate and customize the website code."}</li>
+<li>{ko ? "본인 소유의 GitHub 계정에 프로젝트를 저장합니다." : "Save the project in a GitHub account you control."}</li>
+<li>{ko ? "호스팅을 설정하고 도메인을 연결합니다." : "Set up hosting and connect your domain."}</li>
+<li>{ko ? "사이트를 공개하고 휴대폰과 컴퓨터에서 확인합니다." : "Publish and test on a phone and computer."}</li>
+<li>{ko ? "스스로 사이트를 업데이트합니다." : "Make an update independently."}</li></ol>
+</section>
+
+<section id="workshops" class="pf-block pf-workshops"><div class="pf-wrap pf-split"><div><div class="pf-eyebrow">{ko ? "기획 중인 프로그램" : "Proposed program"}</div>
+<h2>{ko ? "소상공인을 위한 AI 워크숍" : "AI workshops for small businesses"}</h2>
+<p>{ko ? "지역 소상공인, 이민자 사업주, 자영업자를 위한 아홉 가지 실습 워크숍을 기획하고 있습니다. 초보자와 시니어도 환영합니다." : "We’re planning nine practical workshops for local entrepreneurs, immigrant business owners and self-employed professionals. Beginners and older adults are welcome."}</p>
+<p>{ko ? "영어, 한국어, 스페인어 지원을 계획하고 있습니다." : "Planned language support includes English, Korean and Spanish."}</p><div class="pf-btns"><a href="#contact" class="pf-btn">{ko ? "워크숍 문의 ↓" : "Ask about workshops ↓"}</a></div></div><div>
+<details>
+<summary>{ko ? "01  ChatGPT 시작하기" : "01   Getting started with ChatGPT"}</summary>
+<p>{ko ? "실제 업무에 필요한 요청을 작성하고 답변을 보유한 기록과 대조합니다." : "Write a prompt for a real business task and check the answer against your own records."}</p></details>
+<details>
+<summary>{ko ? "02  사업용 웹사이트 제작" : "02   Building a business website"}</summary>
+<p>{ko ? "서비스, 영업시간, 연락처를 담은 홈페이지 초안을 만듭니다." : "Draft a homepage with services, hours and contact information."}</p></details>
+<details>
+<summary>{ko ? "03  호스팅과 도메인" : "03   Hosting and domains"}</summary>
+<p>{ko ? "도메인을 연결하고 사업주가 계정을 직접 관리할 수 있는지 확인합니다." : "Connect a domain and check that the owner controls the accounts."}</p></details>
+<details>
+<summary>{ko ? "04  마케팅과 소셜 미디어" : "04   Marketing and social media"}</summary>
+<p>{ko ? "하나의 공지로 짧은 게시물과 고객 이메일을 작성합니다." : "Turn one business announcement into a short post and a customer email."}</p></details>
+<details>
+<summary>{ko ? "05  다국어 고객 소통" : "05   Multilingual communication"}</summary>
+<p>{ko ? "다른 언어로 고객 안내문을 작성하고 해당 언어에 능숙한 사람과 함께 검토합니다." : "Prepare a customer message in another language and review it with a fluent speaker."}</p></details>
+<details>
+<summary>{ko ? "06  일상 업무 관리" : "06   Daily business operations"}</summary>
+<p>{ko ? "자주 받는 고객 질문에 활용할 답변 양식을 만듭니다." : "Build reusable templates for common customer questions."}</p></details>
+<details>
+<summary>{ko ? "07  데이터 분석과 보고서" : "07   Data and reporting"}</summary>
+<p>{ko ? "예시 매출 자료로 간단한 월간 보고서를 만듭니다." : "Use sample sales data to create a simple monthly report."}</p></details>
+<details>
+<summary>{ko ? "08  AI 안전과 개인정보 보호" : "08   AI safety and privacy"}</summary>
+<p>{ko ? "의심스러운 메시지를 구별하고 AI에 입력하면 안 되는 정보를 알아봅니다." : "Spot suspicious messages and identify information to keep out of AI tools."}</p></details>
+<details>
+<summary>{ko ? "09  웹사이트 유지 관리" : "09   Website maintenance"}</summary>
+<p>{ko ? "영업시간을 수정하고 모바일 화면을 확인한 뒤 변경 사항을 되돌려 봅니다." : "Update business hours, check the mobile view and practice undoing a change."}</p></details></div></div>
+</section>
+
+<section class="pf-block pf-wrap pf-impact"><div class="pf-eyebrow">{ko ? "지역사회와 디지털 접근성" : "Community access"}</div>
+<h2>{ko ? "사업주가 직접 할 수 있는 일" : "What owners can do for themselves"}</h2><div class="pf-grid">
+<article>
+<h3>{ko ? "관리 비용 절감" : "Reduce routine costs"}</h3>
+<p>{ko ? "메뉴와 가격을 바꾸거나 서비스를 추가할 때마다 외부에 맡기는 비용을 줄입니다." : "Change a menu, update prices or add a service without paying for each small edit."}</p>
+</article>
+<article>
+<h3>{ko ? "더 많은 이웃과 소통" : "Reach more neighbors"}</h3>
+<p>{ko ? "AI로 다국어 공지를 작성한 뒤 이름, 날짜, 표현을 확인하고 공유합니다." : "Use AI to draft multilingual announcements, then check names, dates and wording before sharing."}</p>
+</article>
+<article>
+<h3>{ko ? "웹사이트 직접 관리" : "Keep control of the site"}</h3>
+<p>{ko ? "사이트가 어디에 저장돼 있는지, 누가 접근할 수 있는지, 이전 버전을 어떻게 복구하는지 익힙니다." : "Know where the website lives, who has access and how to restore a previous version."}</p>
+</article></div>
+</section>
+
+<section id="contact" class="pf-block pf-end"><div class="pf-wrap pf-row"><div>
+<h2>{ko ? "한인시민센터에 문의하기" : "Connect with CRC"}</h2>
+<p>{ko ? "교육, 디지털 활용 지원, 지역사회 협력에 관해 문의하세요." : "Ask about training, digital assistance or community partnerships."}</p>
+<p>981 S. Western Ave. #406, Los Angeles, CA 90006<br>{ko ? "(424) 253-5558 · 사전 예약 필수" : "(424) 253-5558 · By appointment only"}</p></div><a class="pf-btn" href={ko ? "/ko/contact/" : "/contact/"} target="_blank" rel="noopener noreferrer">{ko ? "문의하기 ↗" : "Contact CRC ↗"}</a></div>
+</section></div>
+</Base>
+<style>
+.pf-wrap{width:min(1150px,90%);margin:auto}
+.pf-row,.pf-btns{display:flex;align-items:center;gap:22px}
+.pf-row{justify-content:space-between}
+.pf-shot,.pf-btn,.pf-textlink{text-decoration:none;color:inherit}
+.pf-btn{border-radius:30px;font-weight:700}
+.pf-btn{background:#1a1e24;padding:14px 24px;font-size:16px}
+.pf-btn:hover{background:#344532}
+.pf-hero{background:linear-gradient(115deg,#e9f8c9,#cdf07a 72%)}
+.pf-hero .pf-wrap,.pf-bio,.pf-split{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:5%}
+.pf-hero .pf-wrap{min-height:510px;padding:60px 0}
+.pf-eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800}
+.pf-eyebrow:before{content:"";width:27px;height:4px;background:#e8493a}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.09;letter-spacing:-.05em}
+h1{font-size:clamp(46px,5vw,72px);margin:20px 0 22px;line-height:1.02}
+h1 span{background:linear-gradient(transparent 83%,#f4b942 83%)}
+p{color:#414951}
+.pf-hero p{font-size:20px;max-width:510px}
+.pf-btns{margin-top:30px;gap:23px;flex-wrap:wrap}
+.pf-textlink{font-size:16px;font-weight:700;border-bottom:1px solid}
+.pf-art{position:relative;aspect-ratio:1.35}
+.pf-window{position:absolute;width:83%;border-radius:12px;overflow:hidden;background:white;box-shadow:0 13px 30px #25321630;border:1px solid #1a1e2440}
+.pf-window:before{content:"●  ●  ●";font-size:9px;color:#969c9d;padding:4px 12px;display:block;letter-spacing:2px}
+.pf-window img{display:block;width:100%;aspect-ratio:1.77;object-fit:cover;object-position:top}
+.pf-back{right:0;transform:rotate(5deg);top:1%}
+.pf-front{bottom:0;left:0;transform:rotate(-4deg)}
+.pf-spark{position:absolute;right:0;bottom:3%;font-size:85px;line-height:1;color:#cf392d}
+.pf-stats{border-bottom:1px solid #dfdfd5}
+.pf-stats .pf-wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:26px 0}
+.pf-stats div div{padding-left:14%;border-left:1px solid #d7d8cf}
+.pf-stats div div:first-child{padding:0;border:none}
+.pf-stats b{display:block;font-size:26px;letter-spacing:-1px}
+.pf-stats small{color:#515861;font-size:15px}
+.pf-block{padding:72px 0}
+h2{font-size:clamp(34px,3.5vw,48px);margin:14px 0 18px}
+h3{font-size:23px;letter-spacing:-.035em}
+.pf-intro{max-width:770px}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.pf-card{border:1px solid #dbded4;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;background:white}
+.pf-shot{display:block;overflow:hidden;aspect-ratio:1.63;border-bottom:1px solid #ddd}
+.pf-shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .3s}
+.pf-shot:hover img{transform:scale(1.035)}
+.pf-copy{padding:22px;display:flex;flex-direction:column;flex:1}
+.pf-tag{color:#365735;font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.pf-copy p{font-size:16px;margin:12px 0 18px}
+.pf-copy .pf-more{margin-top:auto}
+details{border-top:1px solid #dedfd8;font-size:16px}
+summary{cursor:pointer;padding:14px 0;font-weight:650;list-style:none}
+summary:after{content:"+";float:right;font-size:20px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin-bottom:16px}
+.pf-copy a.pf-textlink{display:inline-block;color:#0f5132;margin-top:10px}
+.pf-warm{background:#f6f5ef}
+.pf-bio{grid-template-columns:240px 1fr;max-width:950px;gap:6%}
+.pf-bio img{width:100%;border-radius:50%;display:block;background:white}
+.pf-bio p+p{margin-top:13px}
+.pf-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pf-tools b{padding:6px 14px;border:1px solid #b9c2ae;border-radius:25px;font-size:14px}
+.pf-split{align-items:start;gap:7%;grid-template-columns:1fr 1fr}
+.pf-steps{counter-reset:n;list-style:none;padding:0;margin:0}
+.pf-steps li{padding:12px 0;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:18px}
+.pf-steps li:before{counter-increment:n;content:counter(n,decimal-leading-zero);font-weight:750;color:#a92d20}
+.pf-workshops{background:#eaf7cf}
+.pf-workshops details{border-color:#b9cba0}
+.pf-workshops summary{padding:16px 0}
+.pf-workshops details p{font-size:16px}
+.pf-workshops p+p{margin-top:20px}
+.pf-impact h3{margin-bottom:12px}
+.pf-impact article{border-top:4px solid #f4b942;padding-top:20px}
+.pf-impact article:nth-child(2){border-color:#95be43}
+.pf-impact article:last-child{border-color:#e8493a}
+.pf-end{background:#1a1e24;color:white}
+.pf-end p{color:#e4e6ea}
+.pf-end .pf-btn{background:#cdf07a;color:#1a1e24}
+.pf-end h2{margin-top:0}
+
+@media(max-width:1100px){.pf-grid{grid-template-columns:repeat(2,1fr)}
+.pf-hero .pf-wrap{min-height:0}
+.pf-hero p{font-size:18px}
+.pf-stats div div{padding-left:7%}
+}
+
+@media(max-width:760px){.pf-hero .pf-wrap,.pf-split,.pf-bio,.pf-grid{grid-template-columns:1fr;gap:28px}
+.pf-hero .pf-wrap,.pf-block{padding:40px 0}
+.pf-art{width:94%;margin:0 auto 6px}
+.pf-spark{font-size:56px}
+.pf-hero p{font-size:17px}
+h1{font-size:clamp(36px,10.8vw,54px)}
+.pf-btns{gap:16px;margin-top:22px}
+.pf-btn,.pf-textlink{font-size:14px}
+.pf-btn{padding:13px 17px}
+.pf-stats .pf-wrap{padding:20px 0;gap:8px}
+.pf-stats b{font-size:18px;line-height:1.2;letter-spacing:-.5px}
+.pf-stats small{display:block;font-size:12px;line-height:1.4;margin-top:6px}
+.pf-bio img{width:155px}
+.pf-row{align-items:flex-start;flex-direction:column}
+.pf-eyebrow{font-size:11px;letter-spacing:1.5px}
+.pf-grid{margin-top:24px}
+.pf-block p{font-size:16px}
+}
+
+#portfolio{font:17px/1.55 "Segoe UI",Arial,sans-serif;overflow:hidden}
+#portfolio:lang(ko){word-break:keep-all}
+section{scroll-margin-top:145px}
+.pf-shot img{display:block}
+.pf-btn{white-space:normal}
+.pf-window{background:white}
+.pf-wrap{min-width:0}
+h1{overflow-wrap:normal;letter-spacing:-.055em}
+ @media(max-width:760px){h1{font-size:min(10.5vw,54px)}
+section{scroll-margin-top:85px}
+}
+
+#portfolio a.pf-btn {color:white;text-decoration:none}
+#portfolio .pf-end a.pf-btn {color:#1a1e24}
+</style>
