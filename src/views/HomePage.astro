@@ -31,7 +31,7 @@ import { services } from '../data/services';
     <h2>{ko?'무엇을 도와드릴까요?':'How can we help?'}</h2>
     <div class="offers">
       {services.map(({icon,title,intro,slug})=>(
-        <article>
+        <article data-service={slug}>
           <div class="symbol"><Icon name={icon} size={28}/></div>
           <h3>{title[locale]}</h3>
           <p>{intro[locale]}</p>
@@ -72,12 +72,15 @@ import { services } from '../data/services';
   #services{scroll-margin-top:10rem;padding-block:2.6rem}
   h2{font-size:var(--fs-xl);color:#123c32}
   .offers,.newslinks{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
-  article{display:flex;flex-direction:column;position:relative;padding:1.35rem 1.35rem .85rem;border:1px solid #d8e1d8;border-radius:18px;background:white}
+  article{display:flex;flex-direction:column;position:relative;padding:1.35rem 1.35rem .85rem;border:1px solid var(--edge,#d8e1d8);border-radius:18px;background:var(--card-bg,#fff)}
   article:hover,article:focus-within{border-color:#247058;box-shadow:var(--shadow)}
   .symbol{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--bg,#ffe6df);color:var(--fg,#a73624)}
-  article:nth-child(2),article:nth-child(6){--bg:#e5f6ce;--fg:#246046}
-  article:nth-child(3),article:nth-child(4){--bg:#fff0ca;--fg:#805211}
-  article:nth-child(5){--bg:#def1ff;--fg:#245476}
+  [data-service="fraud"]{--card-bg:#ffede7;--edge:#efb7a8;--bg:#ffd6c9;--fg:#9c2f1c}
+  [data-service="digital"]{--card-bg:#edf8df;--edge:#bcd8a2;--bg:#d4eeb5;--fg:#265932}
+  [data-service="translation"]{--card-bg:#fff5d9;--edge:#e9ce87;--bg:#ffe6a2;--fg:#774904}
+  [data-service="business"]{--card-bg:#f3edff;--edge:#cfbceb;--bg:#e3d5fa;--fg:#61408a}
+  [data-service="benefits"]{--card-bg:#e7f3ff;--edge:#accdeb;--bg:#cbe5ff;--fg:#204f78}
+  [data-service="ihss"]{--card-bg:#e1f7ef;--edge:#9fd7c5;--bg:#bdebdc;--fg:#155a48}
   :global(body:has(.welcome) .site-footer){margin-top:0}
   h3{font-size:var(--fs-md);margin:.85rem 0 .5rem}
   article p,.visit p{color:var(--ink-soft)}

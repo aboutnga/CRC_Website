@@ -40,11 +40,13 @@ export const services = [
   },
   {
     slug:'benefits',icon:'users',
-    title:{ko:'복지 혜택 안내',en:'Benefits & local resources'},
-    intro:{ko:'사회보장국(SSA) 업무와 SSI, SSDI, 메디케어(Medicare) 신청 절차를 한국어와 영어로 안내합니다.',en:'Get help navigating Social Security Administration (SSA) services, SSI, SSDI and Medicare in Korean or English.'},
+    title:{ko:'복지 혜택 안내',en:'Benefits navigation'},
+    intro:{ko:'사회보장국(SSA) 업무와 SSI, SSDI, 캘리포니아주 SDI, 메디케어(Medicare) 신청을 한국어와 영어로 도와드립니다.',en:'We help you navigate Social Security (SSA) services and apply for SSI, SSDI, California SDI and Medicare in Korean or English.'},
     items:[
       {ko:'사회보장국(SSA)에서 받은 안내문을 함께 읽고 문의할 곳과 다음 단계를 확인합니다.',en:'Review a Social Security letter together and find out whom to contact and what to do next.'},
-      {ko:'보충보장소득(SSI)과 사회보장 장애보험(SSDI) 신청 안내를 찾아보고 준비할 서류를 정리합니다.',en:'Find application instructions for Supplemental Security Income (SSI) and Social Security Disability Insurance (SSDI) and organize the documents you need.'},
+      {ko:'보충보장소득(SSI) 신청 방법을 함께 살펴보고 필요한 서류를 정리합니다.',en:'Review how to apply for Supplemental Security Income (SSI) and organize the documents you need.'},
+      {ko:'사회보장 장애보험(SSDI) 신청 절차를 단계별로 살펴보고 사회보장국에 문의할 내용을 정리합니다.',en:'Walk through the Social Security Disability Insurance (SSDI) application steps and prepare questions for Social Security.'},
+      {ko:'캘리포니아주 장애보험(SDI) 신청 방법을 함께 살펴보고 주 고용개발국(EDD)에 제출할 서류를 확인합니다.',en:'Review how to apply for California State Disability Insurance (SDI) and what documents to submit to the Employment Development Department (EDD).'},
       {ko:'메디케어(Medicare) 가입 안내를 함께 살펴보고 담당 기관에 문의할 내용을 정리합니다.',en:'Review Medicare enrollment information and prepare questions for the agency.'},
       {ko:'거주 지역에서 식료품 지원이나 시니어 식사 서비스를 찾아드립니다.',en:'Look for nearby food assistance and meal programs for seniors.'},
       {ko:'주거비나 전기·가스 요금 지원을 문의할 담당 기관을 찾아드립니다.',en:'Find the office that handles housing or energy bill assistance in your area.'},
