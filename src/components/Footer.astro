@@ -71,8 +71,7 @@ const year = new Date().getFullYear();
         <img src="/nga-circle.png" width="220" height="220" alt="" />
         <span lang="ko">
           <strong lang="en">Next Generation Advocates</strong>
-          <small>NGA 차세대애드보켓츠</small>
-          <small>청소년재단</small>
+          <small>NGA 차세대애드보켓즈 청소년재단</small>
         </span>
       </a>
       <p>© {year} {locale === 'ko'
@@ -85,26 +84,40 @@ const year = new Date().getFullYear();
   .site-footer { padding-bottom: 0; }
   .nga-credit {
     margin-top: 1.6rem;
-    padding-block: 1.2rem 1.5rem;
+    padding-block: 1rem;
     background: white;
     color: var(--ink-soft);
     font-size: var(--fs-xs);
     word-break: keep-all;
   }
+  .nga-credit .container {
+    display: flex;
+    align-items: end;
+    gap: 1rem 2rem;
+  }
   .nga-credit .nga-logo {
     display: flex;
+    flex: none;
     width: fit-content;
     align-items: center;
-    gap: clamp(10px, 4vw, 24px);
+    gap: 12px;
     font-family: Arial, "Noto Sans KR", sans-serif;
     line-height: 1.15;
     text-decoration: none;
   }
-  .nga-logo img { width: clamp(60px, 20vw, 132px); height: auto; flex: none; }
-  .nga-logo strong { display: block; color: #102a4c; font-size: clamp(15px, 4.6vw, 31.2px); }
-  .nga-logo small { display: block; margin-top: 3px; color: #577294; font-size: clamp(14px, 3.7vw, 24.48px); }
+  .nga-logo img { width: 74px; height: auto; flex: none; }
+  .nga-logo strong { display: block; color: #102a4c; font-size: 18px; }
+  .nga-logo small { display: block; margin-top: 2px; color: #577294; font-size: 15px; }
   .nga-logo:hover strong { text-decoration: underline; }
-  .nga-credit p { max-width: none; margin-top: .5rem; }
+  .nga-credit p { max-width: none; margin: 0 0 4px; line-height: 1.45; text-wrap: balance; }
+  @media (max-width: 740px) {
+    .nga-credit .container { display: block; }
+    .nga-credit .nga-logo { max-width: 100%; gap: 10px; }
+    .nga-logo img { width: 56px; }
+    .nga-logo strong { font-size: clamp(15px, 4.5vw, 18px); }
+    .nga-logo small { font-size: 14px; }
+    .nga-credit p { margin: 8px 0 0 66px; text-wrap: pretty; }
+  }
 </style>
 
 <script>
