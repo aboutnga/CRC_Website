@@ -81,7 +81,7 @@ function brandMark() {
     <rect width="34" height="34" fill="${C.red}"/><rect x="40" width="34" height="34" fill="${C.white}" stroke="${C.line}"/>
     <rect y="40" width="34" height="34" fill="${C.yellow}"/><rect x="40" y="40" width="34" height="34" fill="${C.red}"/>
     <text x="94" y="31" font-size="25" font-weight="900" fill="${C.ink}">한인 시민센터</text>
-    <text x="94" y="61" font-size="17" font-weight="700" fill="${C.inkSoft}">Consumer Resource Center</text>
+    <text x="94" y="61" font-size="17" font-weight="700" fill="${C.inkSoft}">Community Resource Center</text>
   </g>`;
 }
 

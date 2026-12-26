@@ -14,7 +14,7 @@ export function otherLocalePath(locale: Locale, path: string): string {
 
 export const ui = {
   en: {
-    siteName: 'Consumer Resource Center',
+    siteName: 'Community Resource Center',
     siteNameKo: '한인시민센터',
     tagline: 'Fraud help and scam education for our community',
     nav: {
@@ -37,7 +37,7 @@ export const ui = {
     hero: {
       title1: 'Scammed? Suspicious?',
       title2: 'We’ll Point You to the RIght Place.',
-      lede: 'The Consumer Resource Center helps our community recognize fraud, protect themselves from scams, and report to the right agency, in English and Korean.',
+      lede: 'The Community Resource Center helps our community recognize fraud, protect themselves from scams, and report to the right agency, in English and Korean.',
       ctaPrimary: 'Find where to report',
       ctaSecondary: 'Learn to spot scams',
       urgent: 'If money was just sent or your accounts are at risk, contact your bank first. Then report.',
@@ -175,7 +175,7 @@ export const ui = {
       empty: 'News could not be loaded when this page was built. The sources below can be read directly.',
       pdf: 'PDF',
       readMore: 'Read the full alert',
-      pressTitle: 'From the Consumer Resource Center',
+      pressTitle: 'From the Community Resource Center',
       pressLede: 'Announcements, press releases, and news about the center.',
       pressEmpty: 'No announcements yet. Check back soon, or contact us if you are a reporter looking for comment.',
       showMore: 'Show more alerts',
@@ -202,7 +202,7 @@ export const ui = {
       pageTitle: 'About Us',
       missionEyebrow: 'Our mission',
       missionTitle: 'Nobody should face fraud alone, or in a language they don’t speak.',
-      missionBody1: 'The Consumer Resource Center (한인시민센터) is a community-based organization serving Korean Americans and their neighbors. We believe every person deserves to understand the scams targeting them and to get help in the language they are most comfortable with.',
+      missionBody1: 'The Community Resource Center (한인시민센터) is a community-based organization serving Korean Americans and their neighbors. We believe every person deserves to understand the scams targeting them and to get help in the language they are most comfortable with.',
       missionBody2: 'We teach scam prevention, help fraud victims find the right government agency to report to, and advocate for consumers in our community.',
       whoTitle: 'A community-based organization, not a government agency',
       whoBody: 'We are advocates and educators. We do not investigate crimes or provide legal advice. Instead, we make sure you reach the officials who can act, and that you understand every step.',
@@ -275,8 +275,8 @@ export const ui = {
       contact: 'Contact',
       reportFraud: 'FTC fraud reporting site',
       visits: 'Site visits',
-      disclaimer: 'The Consumer Resource Center is a community-based organization. We are not a government agency or a law firm, and we do not provide legal advice. In an emergency, call 911. Reporting links on this site go to official government websites.',
-      rights: 'Consumer Resource Center · 한인시민센터',
+      disclaimer: 'The Community Resource Center is a community-based organization. We are not a government agency or a law firm, and we do not provide legal advice. In an emergency, call 911. Reporting links on this site go to official government websites.',
+      rights: 'Community Resource Center · 한인시민센터',
     },
     notFound: {
       title: 'Page not found',
@@ -324,7 +324,7 @@ export const ui = {
   },
   ko: {
     siteName: '한인시민센터',
-    siteNameKo: 'Consumer Resource Center',
+    siteNameKo: 'Community Resource Center',
     tagline: '사기 피해를 돕고 예방법을 알려드립니다',
     nav: {
       home: '홈',
@@ -346,7 +346,7 @@ export const ui = {
     hero: {
       title1: '사기를 당하셨나요? 뭔가 이상한가요?',
       title2: '어디에 신고해야 하는지 알려드립니다.',
-      lede: '한인시민센터(Consumer Resource Center)는 사기를 알아보는 법, 나를 지키는 법, 그리고 어디에 신고해야 하는지를 한국어와 영어로 알려드립니다.',
+      lede: '한인시민센터(Community Resource Center)는 사기를 알아보는 법, 나를 지키는 법, 그리고 어디에 신고해야 하는지를 한국어와 영어로 알려드립니다.',
       ctaPrimary: '신고처 찾기',
       ctaSecondary: '사기 수법 알아보기',
       urgent: '방금 돈을 보내셨거나 계좌가 걱정되시나요? 신고보다 먼저 은행에 전화하세요.',
@@ -510,7 +510,7 @@ export const ui = {
       pageTitle: '센터 소개',
       missionEyebrow: '우리의 사명',
       missionTitle: '사기 피해를 혼자서, 그것도 낯선 언어로 감당하는 분이 없도록.',
-      missionBody1: '한인시민센터(Consumer Resource Center)는 한인 동포와 이웃을 돕는 지역사회 기반 단체(community-based organization)입니다. 누구나 자신을 노리는 사기 수법을 알 수 있어야 하고, 가장 편한 언어로 도움을 받을 수 있어야 한다고 믿습니다.',
+      missionBody1: '한인시민센터(Community Resource Center)는 한인 동포와 이웃을 돕는 지역사회 기반 단체(community-based organization)입니다. 누구나 자신을 노리는 사기 수법을 알 수 있어야 하고, 가장 편한 언어로 도움을 받을 수 있어야 한다고 믿습니다.',
       missionBody2: '사기 예방 교육을 하고, 피해를 입은 분이 맞는 기관에 신고하도록 돕고, 소비자의 목소리를 대신 전합니다.',
       whoTitle: '정부 기관이 아니라, 지역사회 단체입니다',
       whoBody: '저희는 교육하고 대변하는 곳입니다. 수사를 하거나 법률 자문을 드리지는 않습니다. 대신 실제로 조치할 수 있는 기관까지 연결해 드리고, 그 과정을 하나하나 이해하실 수 있게 도와드립니다.',
@@ -583,8 +583,8 @@ export const ui = {
       contact: '연락처',
       reportFraud: 'FTC 사기 신고 사이트',
       visits: '사이트 방문',
-      disclaimer: '한인시민센터(Consumer Resource Center)는 지역사회 기반 단체입니다. 정부 기관이나 법률 사무소가 아니고, 법률 자문은 드리지 않습니다. 위급한 상황에서는 911에 전화하세요. 이 사이트의 신고 링크는 모두 공식 정부 사이트로 연결됩니다.',
-      rights: 'Consumer Resource Center · 한인시민센터',
+      disclaimer: '한인시민센터(Community Resource Center)는 지역사회 기반 단체입니다. 정부 기관이나 법률 사무소가 아니고, 법률 자문은 드리지 않습니다. 위급한 상황에서는 911에 전화하세요. 이 사이트의 신고 링크는 모두 공식 정부 사이트로 연결됩니다.',
+      rights: 'Community Resource Center · 한인시민센터',
     },
     notFound: {
       title: '페이지를 찾을 수 없습니다',

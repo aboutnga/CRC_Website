@@ -11,7 +11,7 @@ export interface PressPost {
 }
 
 /**
- * Consumer Resource Center announcements and press releases.
+ * Community Resource Center announcements and press releases.
  * ADD ENTRIES HERE — newest or oldest order does not matter, they are sorted by date.
  *
  * Example:

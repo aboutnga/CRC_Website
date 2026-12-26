@@ -1,5 +1,5 @@
 /**
- * Google Apps Script for the Consumer Resource Center intake form.
+ * Google Apps Script for the Community Resource Center intake form.
  *
  * Paste this into the Apps Script editor attached to the intake Google Sheet,
  * then deploy it as a Web App. Full instructions: docs/intake-sheet-setup.md

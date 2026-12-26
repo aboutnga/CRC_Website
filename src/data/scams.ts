@@ -49,7 +49,7 @@ const AARP: Record<Locale, string> = {
   ko: 'AARP(미국 은퇴자협회)',
 };
 const CRC: Record<Locale, string> = {
-  en: 'the Consumer Resource Center',
+  en: 'the Community Resource Center',
   ko: '한인 시민센터',
 };
 

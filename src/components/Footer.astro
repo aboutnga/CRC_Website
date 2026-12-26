@@ -15,7 +15,6 @@ const year = new Date().getFullYear();
       <div>
         <img src="/favicon.svg" alt="" width="52" height="52" style="border-radius:10px; margin-bottom:0.9rem;" />
         <h4>{dict.siteName} · <span lang={locale === 'en' ? 'ko' : 'en'}>{dict.siteNameKo}</span></h4>
-        <p>{locale === 'ko' ? '한인시민센터는 Next Generation Advocates(NGA)의 지역사회 지원 프로젝트입니다.' : 'A community project of Next Generation Advocates (NGA).'}</p>
         <p
           class="visit-counter mt-1"
           data-visit-counter
@@ -64,10 +63,49 @@ const year = new Date().getFullYear();
     </div>
     <div class="legal">
       <p>{dict.footer.disclaimer}</p>
-      <p class="mt-1">© {year} {dict.footer.rights}</p>
+    </div>
+  </div>
+  <div class="nga-credit">
+    <div class="container">
+      <a href="https://nextnga.org/" class="nga-logo">
+        <img src="/nga-circle.png" width="220" height="220" alt="" />
+        <span lang="ko">
+          <strong lang="en">Next Generation Advocates</strong>
+          <small>NGA 차세대애드보켓츠</small>
+          <small>청소년재단</small>
+        </span>
+      </a>
+      <p>© {year} {locale === 'ko'
+        ? '한인시민센터는 Next Generation Advocates(NGA)의 지역사회 지원 프로젝트입니다.'
+        : 'Community Resource Center is a project of Next Generation Advocates (NGA).'}</p>
     </div>
   </div>
 </footer>
+<style>
+  .site-footer { padding-bottom: 0; }
+  .nga-credit {
+    margin-top: 1.6rem;
+    padding-block: 1.2rem 1.5rem;
+    background: white;
+    color: var(--ink-soft);
+    font-size: var(--fs-xs);
+    word-break: keep-all;
+  }
+  .nga-credit .nga-logo {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: clamp(10px, 4vw, 24px);
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+  .nga-logo img { width: clamp(60px, 20vw, 132px); height: auto; flex: none; }
+  .nga-logo strong { display: block; color: #102a4c; font-size: clamp(15px, 4.6vw, 31.2px); }
+  .nga-logo small { display: block; margin-top: 3px; color: #577294; font-size: clamp(14px, 3.7vw, 24.48px); }
+  .nga-logo:hover strong { text-decoration: underline; }
+  .nga-credit p { max-width: none; margin-top: .5rem; }
+</style>
 
 <script>
   const SESSION_KEY = 'crc-visit-counted-at';
