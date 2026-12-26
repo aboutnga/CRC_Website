@@ -48,9 +48,6 @@ export const services = [
       {ko:'사회보장 장애보험(SSDI) 신청 절차를 단계별로 살펴보고 사회보장국에 문의할 내용을 정리합니다.',en:'Walk through the Social Security Disability Insurance (SSDI) application steps and prepare questions for Social Security.'},
       {ko:'캘리포니아주 장애보험(SDI) 신청 방법을 함께 살펴보고 주 고용개발국(EDD)에 제출할 서류를 확인합니다.',en:'Review how to apply for California State Disability Insurance (SDI) and what documents to submit to the Employment Development Department (EDD).'},
       {ko:'메디케어(Medicare) 가입 안내를 함께 살펴보고 담당 기관에 문의할 내용을 정리합니다.',en:'Review Medicare enrollment information and prepare questions for the agency.'},
-      {ko:'거주 지역에서 식료품 지원이나 시니어 식사 서비스를 찾아드립니다.',en:'Look for nearby food assistance and meal programs for seniors.'},
-      {ko:'주거비나 전기·가스 요금 지원을 문의할 담당 기관을 찾아드립니다.',en:'Find the office that handles housing or energy bill assistance in your area.'},
-      {ko:'기관에 전화할 때 물어볼 질문과 확인할 서류 목록을 함께 정리합니다.',en:'Make a list of questions to ask the agency and documents to check before calling.'}
     ],
     prepare:{ko:'우편번호와 필요한 지원 종류를 알려주세요. 지원 자격과 승인 여부는 담당 기관에서 결정합니다.',en:'Share your ZIP code and the kind of help you need. The agency decides eligibility and approval.'}
   },
